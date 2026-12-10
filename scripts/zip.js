@@ -12,6 +12,7 @@ const version = packageJson.version || '1.0.0';
 const distDir = path.join(rootDir, 'dist');
 const outputPath = path.join(rootDir, 'dist.zip');
 const outerFolderName = `dist-${version}`;
+const usageImagePath = path.join(rootDir, '操作步骤.png');
 
 // 使用 PowerShell 压缩，包含外层文件夹（静默模式）
 const powershell = spawn('powershell', [
@@ -21,6 +22,7 @@ const powershell = spawn('powershell', [
 	`$outerPath = [System.IO.Path]::Combine($tempDir, '${outerFolderName}'); ` +
 	`New-Item -ItemType Directory -Path $outerPath -Force | Out-Null; ` +
 	`Copy-Item -Path '${distDir}\\*' -Destination $outerPath -Recurse -Force | Out-Null; ` +
+	`Copy-Item -Path '${usageImagePath}' -Destination $outerPath -Force | Out-Null; ` +
 	`Compress-Archive -Path $outerPath -DestinationPath '${outputPath}' -Force | Out-Null; ` +
 	`Remove-Item -Path $tempDir -Recurse -Force | Out-Null`
 ]);
